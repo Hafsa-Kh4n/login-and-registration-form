@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login and Register</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/  font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h1 id="title">SignUp</h1>
+            <form>
+                <div class="input-group">
+                    <div class="input-field" id="nameField">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" placeholder="Username">
+                    </div>
+                    <div class="input-field" id="emailField">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" placeholder="Email">
+                    </div>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password">
+                    </div>
+                    <p id="forgotText" style="display:none;">
+                        Forgot Password? <a href="#">Click Here!</a>
+                    </p>
+                </div>
+                <div class="btn-field">
+                    <button type="button" class="disable" id="loginBtn">Login</button>
+                    <button type="button" id="signupBtn">SignUp</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let signupBtn = document.getElementById("signupBtn");
+        let loginBtn = document.getElementById("loginBtn");
+        let nameField = document.getElementById("nameField");
+        let emailField = document.getElementById("emailField");
+        let forgotText = document.getElementById("forgotText");
+        let title = document.getElementById("title");
+
+        loginBtn.onclick = function () {
+            nameField.style.maxHeight = "60px";
+            nameField.style.overflow = "hidden";
+            emailField.style.maxHeight = "0";
+            emailField.style.overflow = "hidden";
+            forgotText.style.display = "block";
+            title.innerHTML = "Login";
+            loginBtn.classList.remove("disable");
+            signupBtn.classList.add("disable");
+        }
+
+        signupBtn.onclick = function () {
+            nameField.style.maxHeight = "60px";
+            nameField.style.overflow = "visible";
+            emailField.style.maxHeight = "60px";
+            emailField.style.overflow = "visible";
+            forgotText.style.display = "none";
+            title.innerHTML = "SignUp";
+            signupBtn.classList.remove("disable");
+            loginBtn.classList.add("disable");
+        }
+    </script>
+</body>
+</html>
